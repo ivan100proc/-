@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спортикус</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .nav-button {
+            padding: 0.8rem 2rem;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #45a049;
+        }
+
+        .container {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        h3 {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f5f5f5;
+            font-weight: bold;
+        }
+
+        tr.selected {
+            background: #e3f2fd !important;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976D2;
+        }
+
+        .btn-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #45a049;
+        }
+
+        .btn-edit {
+            background: #FFC107;
+            color: black;
+        }
+
+        .btn-edit:hover {
+            background: #FFA000;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #d32f2f;
+        }
+
+        .btn-cancel {
+            background: #9e9e9e;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #757575;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .days-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .day-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .create-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .forgot-password a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #45a049;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .error {
+            color: #f44336;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .success {
+            color: #4CAF50;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .no-selection {
+            text-align: center;
+            color: #666;
+            padding: 2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <div class="header">
+        <h1>Спортикус</h1>
+    </div>
+
+    <!-- Навигация -->
+    <div class="nav" id="nav" style="display: none;">
+        <button class="nav-button" onclick="showPage('main')">Главная страница</button>
+        <button class="nav-button" onclick="showPage('trainers')">Тренера</button>
+        <button class="nav-button" onclick="showPage('staff')">Персонал</button>
+    </div>
+
+    <!-- Контейнер для страниц -->
+    <div class="container">
+        <!-- Страница входа -->
+        <div class="page active" id="login-page">
+            <div class="login-container">
+                <h2>Вход</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login">Логин</label>
+                        <input type="text" id="login" name="login" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Запомнить меня</label>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#" onclick="alert('Функция восстановления пароля временно недоступна')">Забыли пароль?</a>
+                    </div>
+                    <button type="submit" class="login-btn">Войти</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Главная страница -->
+        <div class="page" id="main-page">
+            <h2>Главная страница</h2>
+            <div style="text-align: center; margin-top: 3rem;">
+                <h3>Добро пожаловать в систему "Спортикус"!</h3>
+                <p style="margin-top: 1rem; font-size: 1.2rem; color: #666;">
+                    Для работы с системой используйте меню навигации выше
+                </p>
+            </div>
+        </div>
+
+        <!-- Страница тренеров -->
+        <div class="page" id="trainers-page">
+            <h2>Спортикус - Тренера</h2>
+            <h3>Список тренеров</h3>
+
+            <div id="trainers-loading" class="loading">Загрузка данных...</div>
+            <div id="trainers-error" class="error" style="display: none;"></div>
+            <div id="trainers-success" class="success" style="display: none;"></div>
+
+            <table id="trainers-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Выбрать</th>
+                        <th>Ф.И.О. тренера</th>
+                        <th>Направление</th>
+                        <th>Дни работы</th>
+                    </tr>
+                </thead>
+                <tbody id="trainers-tbody">
+                </tbody>
+            </table>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="showAddTrainerModal()">Добавить тренера</button>
+                <button class="btn btn-success" onclick="showAddUserModal()">Создать пользователя</button>
+                <button class="btn btn-success" onclick="showAddWorkoutTypeModal()">Создать тип тренировки</button>
+                <button class="btn btn-edit" onclick="editSelectedTrainer()">Редактировать</button>
+                <button class="btn btn-delete" onclick="deleteSelectedTrainer()">Удалить</button>
+            </div>
+        </div>
+
+        <!-- Страница персонала -->
+        <div class="page" id="staff-page">
+            <h2>Спортикус - Персонал</h2>
+            <h3>Список сотрудников</h3>
+
+            <div id="staff-loading" class="loading">Загрузка данных...</div>
+            <div id="staff-error" class="error" style="display: none;"></div>
+            <div id="staff-success" class="success" style="display: none;"></div>
+
+            <table id="staff-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Выбрать</th>
+                        <th>Ф.И.О. сотрудника</th>
+                        <th>Должность</th>
+                        <th>График</th>
+                    </tr>
+                </thead>
+                <tbody id="staff-tbody">
+                </tbody>
+            </table>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="showAddStaffModal()">Добавить сотрудника</button>
+                <button class="btn btn-success" onclick="showAddUserModal()">Создать пользователя</button>
+                <button class="btn btn-success" onclick="showAddPositionModal()">Создать должность</button>
+                <button class="btn btn-edit" onclick="editSelectedStaff()">Редактировать</button>
+                <button class="btn btn-delete" onclick="deleteSelectedStaff()">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления/редактирования тренера -->
+    <div id="trainer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="trainer-modal-title">Добавить тренера</h3>
+                <span class="close" onclick="closeTrainerModal()">&times;</span>
+            </div>
+            <div class="create-buttons">
+                <button type="button" class="btn btn-success btn-small" onclick="showAddUserModal()">Создать нового пользователя</button>
+                <button type="button" class="btn btn-success btn-small" onclick="showAddWorkoutTypeModal()">Создать новый тип тренировки</button>
+            </div>
+            <form id="trainer-form">
+                <input type="hidden" id="trainer-id">
+                <div class="form-group">
+                    <label for="trainer-user">Пользователь</label>
+                    <select id="trainer-user" required>
+                        <option value="">Выберите пользователя</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="trainer-direction">Направление</label>
+                    <select id="trainer-direction" required>
+                        <option value="">Выберите направление</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Дни работы</label>
+                    <div class="days-checkboxes">
+                        <label class="day-checkbox"><input type="checkbox" name="work-days" value="Пн"> Пн</label>
+                        <label class="day-checkbox"><input type="checkbox" name="work-days" value="Вт"> Вт</label>
+                        <label class="day-checkbox"><input type="checkbox" name="work-days" value="Ср"> Ср</label>
+                        <label class="day-checkbox"><input type="checkbox" name="work-days" value="Чт"> Чт</label>
+                        <label class="day-checkbox"><input type="checkbox" name="work-days" value="Пт"> Пт</label>
+                        <label class="day-checkbox"><input type="checkbox" name="work-days" value="Сб"> Сб</label>
+                        <label class="day-checkbox"><input type="checkbox" name="work-days" value="Вс"> Вс</label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeTrainerModal()">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления/редактирования сотрудника -->
+    <div id="staff-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="staff-modal-title">Добавить сотрудника</h3>
+                <span class="close" onclick="closeStaffModal()">&times;</span>
+            </div>
+            <div class="create-buttons">
+                <button type="button" class="btn btn-success btn-small" onclick="showAddUserModal()">Создать нового пользователя</button>
+                <button type="button" class="btn btn-success btn-small" onclick="showAddPositionModal()">Создать новую должность</button>
+            </div>
+            <form id="staff-form">
+                <input type="hidden" id="staff-id">
+                <div class="form-group">
+                    <label for="staff-user">Пользователь</label>
+                    <select id="staff-user" required>
+                        <option value="">Выберите пользователя</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="staff-position">Должность</label>
+                    <select id="staff-position" required>
+                        <option value="">Выберите должность</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="staff-schedule">График работы</label>
+                    <input type="text" id="staff-schedule" placeholder="Например: 9:00-18:00, пн-пт" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeStaffModal()">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания нового пользователя -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Создать нового пользователя</h3>
+                <span class="close" onclick="closeUserModal()">&times;</span>
+            </div>
+            <form id="user-form">
+                <div class="form-group">
+                    <label for="user-fullname">Ф.И.О.</label>
+                    <input type="text" id="user-fullname" placeholder="Введите полное имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-login">Логин</label>
+                    <input type="text" id="user-login" placeholder="Введите логин" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-password">Пароль</label>
+                    <input type="password" id="user-password" placeholder="Введите пароль" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeUserModal()">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Создать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания новой должности -->
+    <div id="position-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Создать новую должность</h3>
+                <span class="close" onclick="closePositionModal()">&times;</span>
+            </div>
+            <form id="position-form">
+                <div class="form-group">
+                    <label for="position-name">Название должности</label>
+                    <input type="text" id="position-name" placeholder="Введите название должности" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closePositionModal()">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Создать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания нового типа тренировки -->
+    <div id="workout-type-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Создать новый тип тренировки</h3>
+                <span class="close" onclick="closeWorkoutTypeModal()">&times;</span>
+            </div>
+            <form id="workout-type-form">
+                <div class="form-group">
+                    <label for="workout-type-name">Название типа тренировки</label>
+                    <input type="text" id="workout-type-name" placeholder="Введите название типа тренировки" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" onclick="closeWorkoutTypeModal()">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Создать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let trainers = [];
+        let staff = [];
+        let users = [];
+        let workoutTypes = [];
+        let positions = [];
+        let selectedTrainerId = null;
+        let selectedStaffId = null;
+
+        // Функция для отображения страницы
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            document.getElementById(pageId + '-page').classList.add('active');
+
+            if (pageId === 'trainers') {
+                loadTrainers();
+                loadReferenceData();
+            } else if (pageId === 'staff') {
+                loadStaff();
+                loadReferenceData();
+            }
+        }
+
+        // Загрузка справочных данных
+        async function loadReferenceData() {
+            try {
+                const [usersRes, workoutTypesRes, positionsRes] = await Promise.all([
+                    fetch('/api/users'),
+                    fetch('/api/workout-types'),
+                    fetch('/api/positions')
+                ]);
+
+                users = await usersRes.json();
+                workoutTypes = await workoutTypesRes.json();
+                positions = await positionsRes.json();
+
+                // Заполняем выпадающие списки для тренеров
+                const trainerUserSelect = document.getElementById('trainer-user');
+                trainerUserSelect.innerHTML = '<option value="">Выберите пользователя</option>';
+                users.forEach(user => {
+                    const option = document.createElement('option');
+                    option.value = user.user_id;
+                    option.textContent = user.full_name;
+                    trainerUserSelect.appendChild(option);
+                });
+
+                const trainerDirectionSelect = document.getElementById('trainer-direction');
+                trainerDirectionSelect.innerHTML = '<option value="">Выберите направление</option>';
+                workoutTypes.forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type.workout_type_id;
+                    option.textContent = type.workout_type_name;
+                    trainerDirectionSelect.appendChild(option);
+                });
+
+                // Заполняем выпадающие списки для сотрудников
+                const staffUserSelect = document.getElementById('staff-user');
+                staffUserSelect.innerHTML = '<option value="">Выберите пользователя</option>';
+                users.forEach(user => {
+                    const option = document.createElement('option');
+                    option.value = user.user_id;
+                    option.textContent = user.full_name;
+                    staffUserSelect.appendChild(option);
+                });
+
+                const staffPositionSelect = document.getElementById('staff-position');
+                staffPositionSelect.innerHTML = '<option value="">Выберите должность</option>';
+                positions.forEach(position => {
+                    const option = document.createElement('option');
+                    option.value = position.position_id;
+                    option.textContent = position.position_name;
+                    staffPositionSelect.appendChild(option);
+                });
+
+            } catch (error) {
+                console.error('Ошибка загрузки справочных данных:', error);
+            }
+        }
+
+        // Обработчик формы входа
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const login = document.getElementById('login').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({login, password})
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentUser = result.user;
+                    document.getElementById('login-page').style.display = 'none';
+                    document.getElementById('nav').style.display = 'flex';
+                    showPage('main');
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                alert('Ошибка подключения к серверу');
+            }
+        });
+
+        // Загрузка тренеров
+        async function loadTrainers() {
+            try {
+                const response = await fetch('/api/trainers');
+                trainers = await response.json();
+
+                const tbody = document.getElementById('trainers-tbody');
+                tbody.innerHTML = '';
+
+                trainers.forEach(trainer => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>
+                            <input type="radio" name="selected-trainer" value="${trainer.trainer_id}"
+                                   onchange="selectTrainer(${trainer.trainer_id})">
+                        </td>
+                        <td>${trainer.full_name}</td>
+                        <td>${trainer.direction}</td>
+                        <td>${trainer.work_days}</td>
+                    `;
+                    if (trainer.trainer_id === selectedTrainerId) {
+                        row.classList.add('selected');
+                        row.querySelector('input[type="radio"]').checked = true;
+                    }
+                    tbody.appendChild(row);
+                });
+
+                document.getElementById('trainers-loading').style.display = 'none';
+                document.getElementById('trainers-table').style.display = 'table';
+
+            } catch (error) {
+                document.getElementById('trainers-loading').style.display = 'none';
+                document.getElementById('trainers-error').style.display = 'block';
+                document.getElementById('trainers-error').textContent = 'Ошибка загрузки данных';
+            }
+        }
+
+        // Загрузка сотрудников
+        async function loadStaff() {
+            try {
+                const response = await fetch('/api/staff');
+                staff = await response.json();
+
+                const tbody = document.getElementById('staff-tbody');
+                tbody.innerHTML = '';
+
+                staff.forEach(employee => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>
+                            <input type="radio" name="selected-staff" value="${employee.staff_id}"
+                                   onchange="selectStaff(${employee.staff_id})">
+                        </td>
+                        <td>${employee.full_name}</td>
+                        <td>${employee.position}</td>
+                        <td>${employee.schedule}</td>
+                    `;
+                    if (employee.staff_id === selectedStaffId) {
+                        row.classList.add('selected');
+                        row.querySelector('input[type="radio"]').checked = true;
+                    }
+                    tbody.appendChild(row);
+                });
+
+                document.getElementById('staff-loading').style.display = 'none';
+                document.getElementById('staff-table').style.display = 'table';
+
+            } catch (error) {
+                document.getElementById('staff-loading').style.display = 'none';
+                document.getElementById('staff-error').style.display = 'block';
+                document.getElementById('staff-error').textContent = 'Ошибка загрузки данных';
+            }
+        }
+
+        // Выбор тренера
+        function selectTrainer(trainerId) {
+            selectedTrainerId = trainerId;
+            document.querySelectorAll('#trainers-tbody tr').forEach(row => {
+                row.classList.remove('selected');
+            });
+            event.target.closest('tr').classList.add('selected');
+        }
+
+        // Выбор сотрудника
+        function selectStaff(staffId) {
+            selectedStaffId = staffId;
+            document.querySelectorAll('#staff-tbody tr').forEach(row => {
+                row.classList.remove('selected');
+            });
+            event.target.closest('tr').classList.add('selected');
+        }
+
+        // Показать модальное окно добавления тренера
+        function showAddTrainerModal() {
+            document.getElementById('trainer-modal-title').textContent = 'Добавить тренера';
+            document.getElementById('trainer-id').value = '';
+            document.getElementById('trainer-user').value = '';
+            document.getElementById('trainer-direction').value = '';
+            document.querySelectorAll('input[name="work-days"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            document.getElementById('trainer-modal').style.display = 'block';
+        }
+
+        // Редактировать выбранного тренера
+        function editSelectedTrainer() {
+            if (!selectedTrainerId) {
+                alert('Пожалуйста, выберите тренера для редактирования');
+                return;
+            }
+
+            const trainer = trainers.find(t => t.trainer_id === selectedTrainerId);
+            if (!trainer) return;
+
+            document.getElementById('trainer-modal-title').textContent = 'Редактировать тренера';
+            document.getElementById('trainer-id').value = trainer.trainer_id;
+            document.getElementById('trainer-user').value = trainer.user_id;
+            document.getElementById('trainer-direction').value = trainer.workout_type_id;
+
+            // Устанавливаем дни работы
+            const workDays = trainer.work_days.split(',');
+            document.querySelectorAll('input[name="work-days"]').forEach(checkbox => {
+                checkbox.checked = workDays.includes(checkbox.value);
+            });
+
+            document.getElementById('trainer-modal').style.display = 'block';
+        }
+
+        // Закрыть модальное окно тренера
+        function closeTrainerModal() {
+            document.getElementById('trainer-modal').style.display = 'none';
+        }
+
+        // Обработчик формы тренера
+        document.getElementById('trainer-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const trainerId = document.getElementById('trainer-id').value;
+            const userId = document.getElementById('trainer-user').value;
+            const workoutTypeId = document.getElementById('trainer-direction').value;
+            const workDays = Array.from(document.querySelectorAll('input[name="work-days"]:checked'))
+                .map(checkbox => checkbox.value);
+
+            if (workDays.length === 0) {
+                alert('Пожалуйста, выберите хотя бы один день работы');
+                return;
+            }
+
+            try {
+                const url = trainerId ? `/api/trainers/${trainerId}` : '/api/trainers';
+                const method = trainerId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: parseInt(userId),
+                        workout_type_id: parseInt(workoutTypeId),
+                        work_days: workDays
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage('trainers-success', result.message);
+                    closeTrainerModal();
+                    loadTrainers();
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка сохранения данных');
+            }
+        });
+
+        // Удалить выбранного тренера
+        async function deleteSelectedTrainer() {
+            if (!selectedTrainerId) {
+                alert('Пожалуйста, выберите тренера для удаления');
+                return;
+            }
+
+            if (confirm('Вы уверены, что хотите удалить выбранного тренера?')) {
+                try {
+                    const response = await fetch(`/api/trainers/${selectedTrainerId}`, {
+                        method: 'DELETE'
+                    });
+                    const result = await response.json();
+
+                    if (result.success) {
+                        showMessage('trainers-success', result.message);
+                        selectedTrainerId = null;
+                        loadTrainers();
+                    } else {
+                        alert('Ошибка: ' + result.message);
+                    }
+                } catch (error) {
+                    alert('Ошибка удаления тренера');
+                }
+            }
+        }
+
+        // Показать модальное окно добавления сотрудника
+        function showAddStaffModal() {
+            document.getElementById('staff-modal-title').textContent = 'Добавить сотрудника';
+            document.getElementById('staff-id').value = '';
+            document.getElementById('staff-user').value = '';
+            document.getElementById('staff-position').value = '';
+            document.getElementById('staff-schedule').value = '';
+            document.getElementById('staff-modal').style.display = 'block';
+        }
+
+        // Редактировать выбранного сотрудника
+        function editSelectedStaff() {
+            if (!selectedStaffId) {
+                alert('Пожалуйста, выберите сотрудника для редактирования');
+                return;
+            }
+
+            const employee = staff.find(s => s.staff_id === selectedStaffId);
+            if (!employee) return;
+
+            document.getElementById('staff-modal-title').textContent = 'Редактировать сотрудника';
+            document.getElementById('staff-id').value = employee.staff_id;
+            document.getElementById('staff-user').value = employee.user_id;
+            document.getElementById('staff-position').value = employee.position_id;
+            document.getElementById('staff-schedule').value = employee.schedule;
+
+            document.getElementById('staff-modal').style.display = 'block';
+        }
+
+        // Закрыть модальное окно сотрудника
+        function closeStaffModal() {
+            document.getElementById('staff-modal').style.display = 'none';
+        }
+
+        // Обработчик формы сотрудника
+        document.getElementById('staff-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const staffId = document.getElementById('staff-id').value;
+            const userId = document.getElementById('staff-user').value;
+            const positionId = document.getElementById('staff-position').value;
+            const schedule = document.getElementById('staff-schedule').value;
+
+            try {
+                const url = staffId ? `/api/staff/${staffId}` : '/api/staff';
+                const method = staffId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: parseInt(userId),
+                        position_id: parseInt(positionId),
+                        schedule: schedule
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage('staff-success', result.message);
+                    closeStaffModal();
+                    loadStaff();
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка сохранения данных');
+            }
+        });
+
+        // Удалить выбранного сотрудника
+        async function deleteSelectedStaff() {
+            if (!selectedStaffId) {
+                alert('Пожалуйста, выберите сотрудника для удаления');
+                return;
+            }
+
+            if (confirm('Вы уверены, что хотите удалить выбранного сотрудника?')) {
+                try {
+                    const response = await fetch(`/api/staff/${selectedStaffId}`, {
+                        method: 'DELETE'
+                    });
+                    const result = await response.json();
+
+                    if (result.success) {
+                        showMessage('staff-success', result.message);
+                        selectedStaffId = null;
+                        loadStaff();
+                    } else {
+                        alert('Ошибка: ' + result.message);
+                    }
+                } catch (error) {
+                    alert('Ошибка удаления сотрудника');
+                }
+            }
+        }
+
+        // Функции для работы с пользователями
+        function showAddUserModal() {
+            document.getElementById('user-modal').style.display = 'block';
+        }
+
+        function closeUserModal() {
+            document.getElementById('user-modal').style.display = 'none';
+            document.getElementById('user-form').reset();
+        }
+
+        // Функции для работы с должностями
+        function showAddPositionModal() {
+            document.getElementById('position-modal').style.display = 'block';
+        }
+
+        function closePositionModal() {
+            document.getElementById('position-modal').style.display = 'none';
+            document.getElementById('position-form').reset();
+        }
+
+        // Функции для работы с типами тренировок
+        function showAddWorkoutTypeModal() {
+            document.getElementById('workout-type-modal').style.display = 'block';
+        }
+
+        function closeWorkoutTypeModal() {
+            document.getElementById('workout-type-modal').style.display = 'none';
+            document.getElementById('workout-type-form').reset();
+        }
+
+        // Обработчик формы создания пользователя
+        document.getElementById('user-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('user-fullname').value;
+            const login = document.getElementById('user-login').value;
+            const password = document.getElementById('user-password').value;
+
+            try {
+                const response = await fetch('/api/users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        full_name: fullName,
+                        login: login,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert(result.message);
+                    closeUserModal();
+                    // Обновляем списки пользователей
+                    await loadReferenceData();
+                    // Если мы на странице тренеров или персонала, обновляем их тоже
+                    if (document.getElementById('trainers-page').classList.contains('active')) {
+                        loadTrainers();
+                    } else if (document.getElementById('staff-page').classList.contains('active')) {
+                        loadStaff();
+                    }
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка создания пользователя');
+            }
+        });
+
+        // Обработчик формы создания должности
+        document.getElementById('position-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const positionName = document.getElementById('position-name').value;
+
+            try {
+                const response = await fetch('/api/positions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        position_name: positionName
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert(result.message);
+                    closePositionModal();
+                    // Обновляем списки должностей
+                    await loadReferenceData();
+                    // Если мы на странице персонала, обновляем ее
+                    if (document.getElementById('staff-page').classList.contains('active')) {
+                        loadStaff();
+                    }
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка создания должности');
+            }
+        });
+
+        // Обработчик формы создания типа тренировки
+        document.getElementById('workout-type-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const workoutTypeName = document.getElementById('workout-type-name').value;
+
+            try {
+                const response = await fetch('/api/workout-types', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        workout_type_name: workoutTypeName
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert(result.message);
+                    closeWorkoutTypeModal();
+                    // Обновляем списки типов тренировок
+                    await loadReferenceData();
+                    // Если мы на странице тренеров, обновляем ее
+                    if (document.getElementById('trainers-page').classList.contains('active')) {
+                        loadTrainers();
+                    }
+                } else {
+                    alert('Ошибка: ' + result.message);
+                }
+            } catch (error) {
+                alert('Ошибка создания типа тренировки');
+            }
+        });
+
+        // Показать сообщение
+        function showMessage(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 3000);
+        }
+
+        // Закрытие модальных окон при клике вне их
+        window.onclick = function(event) {
+            const trainerModal = document.getElementById('trainer-modal');
+            const staffModal = document.getElementById('staff-modal');
+            const userModal = document.getElementById('user-modal');
+            const positionModal = document.getElementById('position-modal');
+            const workoutTypeModal = document.getElementById('workout-type-modal');
+
+            if (event.target === trainerModal) {
+                closeTrainerModal();
+            }
+            if (event.target === staffModal) {
+                closeStaffModal();
+            }
+            if (event.target === userModal) {
+                closeUserModal();
+            }
+            if (event.target === positionModal) {
+                closePositionModal();
+            }
+            if (event.target === workoutTypeModal) {
+                closeWorkoutTypeModal();
+            }
+        }
+    </script>
+</body>
+</html>
